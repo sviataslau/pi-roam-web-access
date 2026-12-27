@@ -1,0 +1,26 @@
+README.md
+  h_762bde9ac4abd2 7,9
+contract.ts
+  h_762bde9ac4abd2 1
+package.json
+  h_762bde9ac4abd2 2
+plugin.json
+  h_762bde9ac4abd2 3
+plugin.ts
+  h_762bde9ac4abd2 1,6
+web-tools.ts
+  h_762bde9ac4abd2 1
+worker.ts
+  h_762bde9ac4abd2 2
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "933ce1c8c35ab1febd60f9920ed66f2d7b5bd274",
+  "prompts": {},
+  "humans": {
+    "h_762bde9ac4abd2": {
+      "author": "sviataslau <610607+sviataslau@users.noreply.github.com>"
+    }
+  }
+}
