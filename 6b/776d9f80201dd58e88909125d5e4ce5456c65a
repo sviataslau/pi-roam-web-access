@@ -1,0 +1,48 @@
+.gitignore
+  h_762bde9ac4abd2 1
+CHANGELOG.md
+  h_762bde9ac4abd2 1-6
+README.md
+  h_762bde9ac4abd2 1-29
+biome.json
+  h_762bde9ac4abd2 1
+contract.ts
+  h_762bde9ac4abd2 1-17
+fetch-page.ts
+  h_762bde9ac4abd2 1-146
+html-text.ts
+  h_762bde9ac4abd2 1-96
+messages.ts
+  h_762bde9ac4abd2 1-14
+package.json
+  h_762bde9ac4abd2 1-22
+plugin.json
+  h_762bde9ac4abd2 1-9
+plugin.ts
+  h_762bde9ac4abd2 1-6
+search.ts
+  h_762bde9ac4abd2 1-73
+server.ts
+  h_762bde9ac4abd2 1-14
+test/logic.test.ts
+  h_762bde9ac4abd2 1-37
+tsconfig.json
+  h_762bde9ac4abd2 1-4
+web-tools.ts
+  h_762bde9ac4abd2 1-90
+web.tsx
+  h_762bde9ac4abd2 1-23
+worker.ts
+  h_762bde9ac4abd2 1-17
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "6b776d9f80201dd58e88909125d5e4ce5456c65a",
+  "prompts": {},
+  "humans": {
+    "h_762bde9ac4abd2": {
+      "author": "sviataslau <610607+sviataslau@users.noreply.github.com>"
+    }
+  }
+}
