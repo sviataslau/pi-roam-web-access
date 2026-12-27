@@ -7,7 +7,7 @@ Web search and page reading for the agents of a Pi, modelled on the terminal age
 - **Web access** (kind `web.access.tools`): a configuration thing with two switches, `search` and `fetch`. The plugin
   seeds one in Pi with both on, so every session has the tools unless a place hides it or overrides it.
 - **Two tools** behind code mode, in the namespace `web__access__tools`:
-  - `search({ query, count? })`: results from Exa, each with a title, URL, date where known and an excerpt.
+  - `search({ query, count?, domains? })`: results from Exa, each with a title, URL, date where known and an excerpt.
   - `fetch({ url, offset?, maxChars?, reader? })`: a page as Markdown text, 30,000 characters at a time.
 
 ## Where requests go

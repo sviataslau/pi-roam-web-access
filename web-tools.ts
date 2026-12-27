@@ -37,13 +37,19 @@ function searchTool() {
 		parameters: obj({
 			query: described(str({ min: 1, max: 2000 }), "What to find, as a question or keywords."),
 			count: opt(described(int({ min: 1, max: 20 }), `How many results (default ${DEFAULT_RESULTS}).`)),
+			domains: opt(
+				described(
+					arr(str({ min: 1, max: 253 })),
+					"Only results from these sites (`reddit.com`). Exact with an API key; a hint to the search without one.",
+				),
+			),
 		}),
 		structuredOutputSchema: obj({
 			via: union([lit("exa-api"), lit("exa-public")]),
 			results: arr(obj({ title: str(), url: str(), published: opt(str()), text: str() })),
 		}),
 		replay: "safe",
-		execute: async ({ query, count }) => answered(await searchExa(query, count ?? DEFAULT_RESULTS)),
+		execute: async ({ query, count, domains }) => answered(await searchExa(query, count ?? DEFAULT_RESULTS, domains ?? [])),
 	});
 }
 

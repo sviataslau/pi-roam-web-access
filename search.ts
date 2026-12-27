@@ -24,17 +24,31 @@ type ApiAnswer = {
 };
 
 /** The results of `query`, at most `count`, and the endpoint that gave them. */
-export async function searchExa(query: string, count: number): Promise<{ via: SearchVia; results: SearchResult[] }> {
+export async function searchExa(
+	query: string,
+	count: number,
+	domains: readonly string[] = [],
+): Promise<{ via: SearchVia; results: SearchResult[] }> {
 	const key = await exaApiKey();
-	if (key !== undefined) return { via: "exa-api", results: await searchWithKey(query, count, key) };
-	return { via: "exa-public", results: await searchPublic(query, count) };
+	if (key !== undefined) return { via: "exa-api", results: await searchWithKey(query, count, domains, key) };
+	return { via: "exa-public", results: await searchPublic(publicQuery(query, domains), count) };
 }
 
-async function searchWithKey(query: string, count: number, key: string): Promise<SearchResult[]> {
+async function searchWithKey(
+	query: string,
+	count: number,
+	domains: readonly string[],
+	key: string,
+): Promise<SearchResult[]> {
 	const response = await fetch(EXA_API_URL, {
 		method: "POST",
 		headers: { "Content-Type": "application/json", "x-api-key": key },
-		body: JSON.stringify({ query, numResults: count, contents: { highlights: true } }),
+		body: JSON.stringify({
+			query,
+			numResults: count,
+			contents: { highlights: true },
+			...(domains.length === 0 ? {} : { includeDomains: domains }),
+		}),
 		signal: AbortSignal.timeout(SEARCH_TIMEOUT_MS),
 	});
 	const body = await response.text();
@@ -57,6 +71,12 @@ export function apiResults(answer: ApiAnswer): SearchResult[] {
 		});
 	}
 	return results;
+}
+
+/** The public endpoint takes no domain filter: the domains go into the query, as a search engine reads them. */
+export function publicQuery(query: string, domains: readonly string[]): string {
+	if (domains.length === 0) return query;
+	return `${query} ${domains.map((domain) => `site:${domain}`).join(" OR ")}`;
 }
 
 async function searchPublic(query: string, count: number): Promise<SearchResult[]> {

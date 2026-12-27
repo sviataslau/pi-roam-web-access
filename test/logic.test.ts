@@ -3,7 +3,7 @@ import { it } from "node:test";
 import { fetchPage } from "../fetch-page.ts";
 import { htmlToText } from "../html-text.ts";
 import { exaApiKey } from "../exa-key.ts";
-import { apiResults, parseResults } from "../search.ts";
+import { apiResults, parseResults, publicQuery } from "../search.ts";
 
 it("parses Exa's text block into rows", () => {
 	const rows = parseResults(
@@ -69,4 +69,9 @@ it("takes the key from the environment, else from the config file, else none", a
 		if (before === undefined) delete process.env.EXA_API_KEY;
 		else process.env.EXA_API_KEY = before;
 	}
+});
+
+it("puts a domain filter into the public endpoint's query", () => {
+	assert.equal(publicQuery("acme", []), "acme");
+	assert.equal(publicQuery("acme", ["reddit.com", "x.com"]), "acme site:reddit.com OR site:x.com");
 });
