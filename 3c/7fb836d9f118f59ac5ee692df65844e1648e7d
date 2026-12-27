@@ -1,0 +1,22 @@
+CHANGELOG.md
+  h_762bde9ac4abd2 6
+README.md
+  h_762bde9ac4abd2 10
+search.ts
+  h_762bde9ac4abd2 27-31,33-34,37-42,46-51,76-81
+test/logic.test.ts
+  h_762bde9ac4abd2 6,73-77
+web-tools.ts
+  h_762bde9ac4abd2 40-45,52
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "3c7fb836d9f118f59ac5ee692df65844e1648e7d",
+  "prompts": {},
+  "humans": {
+    "h_762bde9ac4abd2": {
+      "author": "sviataslau <610607+sviataslau@users.noreply.github.com>"
+    }
+  }
+}
