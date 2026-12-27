@@ -1,0 +1,9 @@
+{
+	"$schema": "https://pi.dev/schemas/pi-roam-plugin.schema.json",
+	"name": "slava.web",
+	"version": "0.1.0",
+	"title": "Web access",
+	"description": "Web search and page reading for the agents: search through Exa without a key, and pages fetched from this Pi's machine as Markdown.",
+	"icon": "public",
+	"requires": ["pi.harness"]
+}
