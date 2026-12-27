@@ -1,4 +1,4 @@
-// The web tools kind (`slava.web.tools`): whether the session's agents get the web tools, one switch each. The plugin
+// The web tools kind (`web.access.tools`): whether the session's agents get the web tools, one switch each. The plugin
 // seeds one in Pi, so every session has them unless a place hides it or a nearer one overrides it.
 
 import type { IdOf } from "@earendil-works/pi-roam/v1";

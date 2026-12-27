@@ -1,4 +1,4 @@
-// The agents' web tools (`slava__web__tools__search`, `slava__web__tools__fetch`), behind code mode. Both run on the
+// The agents' web tools (`web__access__tools__search`, `web__access__tools__fetch`), behind code mode. Both run on the
 // session's worker, so requests leave from the Pi's machine. Both are reads, so a restart runs them again.
 
 import { agentTool, arr, bool, described, int, lit, obj, opt, str, union } from "@earendil-works/pi-roam/v1";
