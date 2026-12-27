@@ -1,5 +1,9 @@
 # Changelog
 
+## [Unreleased]
+
+- Search uses Exa's API when an Exa API key is set, and says which endpoint answered.
+
 ## [0.1.0]
 
 - Web search through Exa without a key.

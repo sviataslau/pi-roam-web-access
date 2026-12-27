@@ -30,7 +30,8 @@ function searchTool() {
 	return defineTool({
 		name: WEB_SEARCH,
 		description:
-			"Searches the public web through Exa. Answers `{ results }`: each a page's `title`, `url`, `published` date " +
+			"Searches the public web through Exa. Answers `{ via, results }`: `via` is `exa-api` with the owner's API key, " +
+			"else `exa-public` (rate limited); each result a page's `title`, `url`, `published` date " +
 			`where known and an excerpt (\`text\`) picked for the query. Read a page in full with ${WEB_FETCH}. Several ` +
 			"queries at once: one call each in a Promise.all.",
 		parameters: obj({
@@ -38,10 +39,11 @@ function searchTool() {
 			count: opt(described(int({ min: 1, max: 20 }), `How many results (default ${DEFAULT_RESULTS}).`)),
 		}),
 		structuredOutputSchema: obj({
+			via: union([lit("exa-api"), lit("exa-public")]),
 			results: arr(obj({ title: str(), url: str(), published: opt(str()), text: str() })),
 		}),
 		replay: "safe",
-		execute: async ({ query, count }) => answered({ results: await searchExa(query, count ?? DEFAULT_RESULTS) }),
+		execute: async ({ query, count }) => answered(await searchExa(query, count ?? DEFAULT_RESULTS)),
 	});
 }
 

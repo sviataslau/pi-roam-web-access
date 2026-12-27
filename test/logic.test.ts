@@ -2,7 +2,8 @@ import assert from "node:assert/strict";
 import { it } from "node:test";
 import { fetchPage } from "../fetch-page.ts";
 import { htmlToText } from "../html-text.ts";
-import { parseResults } from "../search.ts";
+import { exaApiKey } from "../exa-key.ts";
+import { apiResults, parseResults } from "../search.ts";
 
 it("parses Exa's text block into rows", () => {
 	const rows = parseResults(
@@ -34,4 +35,38 @@ it("refuses private and local addresses, whatever the reader", async () => {
 
 it("reads a link whose address has no quotes", () => {
 	assert.equal(htmlToText("<body><a href=/a>A</a></body>", "https://s.example/").text, "[A](https://s.example/a)");
+});
+
+it("reads the API's results, highlights first", () => {
+	assert.deepEqual(
+		apiResults({
+			results: [
+				{ title: "One", url: "https://a.example/1", publishedDate: "2025-01-02", highlights: ["a", "b"] },
+				{ title: null, url: "https://b.example/2", text: "whole text" },
+			],
+		}),
+		[
+			{ title: "One", url: "https://a.example/1", published: "2025-01-02", text: "a\n\n...\n\nb" },
+			{ title: "https://b.example/2", url: "https://b.example/2", text: "whole text" },
+		],
+	);
+});
+
+it("takes the key from the environment, else from the config file, else none", async () => {
+	const { mkdtemp, writeFile } = await import("node:fs/promises");
+	const { tmpdir } = await import("node:os");
+	const { join } = await import("node:path");
+	const file = join(await mkdtemp(join(tmpdir(), "web-access-")), "web-access.json");
+	const before = process.env.EXA_API_KEY;
+	delete process.env.EXA_API_KEY;
+	try {
+		assert.equal(await exaApiKey(file), undefined);
+		await writeFile(file, JSON.stringify({ exaApiKey: " from-file " }));
+		assert.equal(await exaApiKey(file), "from-file");
+		process.env.EXA_API_KEY = "from-env";
+		assert.equal(await exaApiKey(file), "from-env");
+	} finally {
+		if (before === undefined) delete process.env.EXA_API_KEY;
+		else process.env.EXA_API_KEY = before;
+	}
 });
